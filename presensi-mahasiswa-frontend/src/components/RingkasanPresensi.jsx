@@ -1,16 +1,18 @@
-function RingkasanPresensi({ daftar }) {
-  const hitung = (status) => daftar.filter((m) => m.status === status).length
+import { memo, useMemo } from 'react'
+import { hitungRingkasanPresensi } from '../utils/presensiUtils'
+
+const RingkasanPresensi = memo(function RingkasanPresensi({ daftar }) {
+  const ringkasan = useMemo(() => hitungRingkasanPresensi(daftar), [daftar])
 
   return (
-    <section className="ringkasan">
-      <p>Total: {daftar.length}</p>
-      <p>Hadir: {hitung('Hadir')}</p>
-      <p>Izin: {hitung('Izin')}</p>
-      <p>Sakit: {hitung('Sakit')}</p>
-      <p>Alpha: {hitung('Alpha')}</p>
+    <section className="ringkasan" aria-label="Ringkasan presensi">
+      <p>Total: {ringkasan.total}</p>
+      <p>Hadir: {ringkasan.hadir} ({ringkasan.persentaseHadir}%)</p>
+      <p>Izin: {ringkasan.izin}</p>
+      <p>Sakit: {ringkasan.sakit}</p>
+      <p>Alpha: {ringkasan.alpha}</p>
     </section>
   )
-}
+})
 
 export default RingkasanPresensi
-

@@ -1,14 +1,15 @@
-function KartuMahasiswa({ nama, nim, status }) {
+import { memo } from 'react'
+
+const KartuMahasiswa = memo(function KartuMahasiswa({ nama, nim, status }) {
   return (
-    <div className="kartu">
+    <article className="kartu">
       <div>
-        <h3>{nama}</h3>
+        <h2>{nama}</h2>
         <p>NIM: {nim}</p>
       </div>
       <span className={`status status-${status.toLowerCase()}`}>{status}</span>
-    </div>
+    </article>
   )
-}
+})
 
 export default KartuMahasiswa
-

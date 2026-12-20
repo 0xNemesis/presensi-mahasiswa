@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateStudentDto } from './dto/create-student.dto.js';
 import { UpdateStudentDto } from './dto/update-student.dto.js';
@@ -43,9 +43,21 @@ export class StudentsService {
 
   // 3. Tambah student baru
   async create(dto: CreateStudentDto) {
-    return this.prisma.student.create({
-      data: dto,
-    });
+    try {
+      return await this.prisma.student.create({
+        data: dto,
+      });
+    } catch (error) {
+      if (
+        error &&
+        typeof error === 'object' &&
+        'code' in error &&
+        (error as { code?: string }).code === 'P2002'
+      ) {
+        throw new ConflictException(`NIM ${dto.nim} sudah terdaftar di database`);
+      }
+      throw error;
+    }
   }
 
   // 4. Update status/data student

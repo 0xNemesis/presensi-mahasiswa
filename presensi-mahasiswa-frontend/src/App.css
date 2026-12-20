@@ -1,32 +1,212 @@
 .app {
-  max-width: 600px;
+  max-width: 680px;
   margin: 0 auto;
   padding: 20px;
-  font-family: sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   text-align: left;
+  color: #1f2937;
 }
 
 .header h1 {
   text-align: center;
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.auth-bar {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.auth-bar-logged {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #ecfdf5;
+  border-color: #86efac;
+}
+
+.auth-status {
+  margin: 0;
+  font-size: 14px;
+  color: #14532d;
+}
+
+.auth-form {
+  display: flex;
+  gap: 8px;
+}
+
+.auth-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.auth-hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #4b5563;
 }
 
 .ringkasan {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 8px 16px;
   background: #f0f4f8;
-  color: #222;
-  padding: 10px 16px;
+  color: #1f2937;
+  padding: 12px 16px;
   border-radius: 8px;
+  font-weight: 600;
 }
 
 .ringkasan p {
   margin: 0;
 }
 
+.ai-composer {
+  margin: 18px 0 14px;
+  padding: 14px 16px;
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+  border-radius: 8px;
+}
+
+.ai-composer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ai-composer-header h2 {
+  margin: 0;
+  font-size: 16px;
+  color: #1e3a8a;
+}
+
+.ai-badge {
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.ai-privacy-note {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.ai-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #93c5fd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  background: #ffffff;
+  color: #1f2937;
+}
+
+.ai-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.ai-counter {
+  font-size: 12px;
+  color: #475569;
+}
+
+.ai-hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.ai-error {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  color: #991b1b;
+  font-size: 14px;
+}
+
+.ai-warning {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 6px;
+  color: #78350f;
+  font-size: 13px;
+}
+
+.ai-result-json {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  color: #1e3a8a;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.ai-warning ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.draft-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 8px;
+  padding: 10px 12px;
+  background: #fefce8;
+  border: 1px solid #facc15;
+  border-radius: 6px;
+  color: #713f12;
+  font-size: 13px;
+}
+
+.save-success {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  background: #ecfdf5;
+  border: 1px solid #86efac;
+  border-radius: 6px;
+  color: #14532d;
+  font-size: 14px;
+}
+
 .form {
   display: flex;
   gap: 8px;
-  margin: 20px 0;
+  margin: 12px 0 8px;
 }
 
 .form input {
@@ -36,8 +216,82 @@
 
 .form input,
 .form select,
-.form button {
-  padding: 8px;
+.form button,
+.filter-bar input,
+.filter-bar select,
+.auth-form button,
+.btn-ai,
+.btn-secondary {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.form button,
+.auth-form button,
+.btn-ai,
+.btn-load-more {
+  background: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.form button:hover,
+.auth-form button:hover,
+.btn-ai:hover,
+.btn-load-more:hover {
+  background: #1e40af;
+}
+
+.form button:disabled,
+.auth-form button:disabled,
+.btn-ai:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #94a3b8;
+  cursor: pointer;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.btn-secondary:hover {
+  background: #f1f5f9;
+}
+
+.form-errors {
+  margin: 4px 0 12px;
+  padding: 8px 12px 8px 28px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  color: #991b1b;
+  font-size: 14px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+.filter-bar input {
+  flex: 1;
+  min-width: 0;
+}
+
+.info-halaman {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #4b5563;
 }
 
 .daftar {
@@ -50,29 +304,69 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border: 1px solid #ccc;
+  gap: 12px;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
-  padding: 10px 16px;
+  padding: 12px 16px;
+  background: #ffffff;
 }
 
-.kartu h3,
+.kartu h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
 .kartu p {
   margin: 0;
-}
-
-.status {
-  padding: 4px 10px;
-  border-radius: 12px;
-  color: #fff;
+  color: #4b5563;
   font-size: 14px;
 }
 
-.status-hadir { background: #2e9e4f; }
-.status-izin { background: #2a7de1; }
-.status-sakit { background: #e0a100; }
-.status-alpha { background: #d93a3a; }
+.status {
+  padding: 4px 12px;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.status-hadir { background: #1e7e34; }
+.status-izin { background: #1c5fb8; }
+.status-sakit { background: #8f6200; }
+.status-alpha { background: #b91c1c; }
+
+.aksi-pagination {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.btn-load-more {
+  padding: 10px 20px;
+  font-size: 14px;
+}
 
 .kosong {
   text-align: center;
-  color: #777;
+  color: #4b5563;
+  padding: 24px 0;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 14px;
+  }
+
+  .auth-form,
+  .form,
+  .filter-bar,
+  .draft-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ringkasan {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
